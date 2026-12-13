@@ -4,75 +4,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b1220">
 <title>反射神経テスト | My Creative Lab</title>
+
 <style>
+* {
+  box-sizing: border-box;
+}
 
 html {
   touch-action: manipulation;
 }
 
-* { box-sizing: border-box; }
 body {
   margin: 0;
-  padding: 30px 16px;
+  padding: 0;
   background: #0b1220;
-  color: white;
-  font-family: Arial, sans-serif;
+  color: #f1f5f9;
+  font-family: Arial, "Noto Sans JP", sans-serif;
+  line-height: 1.7;
+}
+
+header {
+  padding: 20px;
+  background: #111c30;
+  border-bottom: 1px solid #26364e;
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #60a5fa;
+  font-size: 22px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: #cbd5e1;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #60a5fa;
+}
+
+main {
+  max-width: 750px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+h1 {
+  color: #60a5fa;
   text-align: center;
 }
-.container {
-  max-width: 650px;
-  margin: 30px auto;
+
+.description {
+  text-align: center;
+  color: #cbd5e1;
 }
-h1 { color: #60a5fa; }
+
 #area {
-  margin: 25px 0;
-  padding: 65px 15px;
+  margin: 30px 0 20px;
+  min-height: 210px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
   border-radius: 16px;
   background: #dc2626;
   font-size: 25px;
   font-weight: bold;
+  text-align: center;
   cursor: pointer;
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
 }
-#area.waiting { background: #dc2626; }
-#area.ready { background: #16a34a; }
-#area.finished { background: #334155; }
+
+#area.waiting {
+  background: #dc2626;
+}
+
+#area.ready {
+  background: #16a34a;
+}
+
+#area.finished {
+  background: #334155;
+  cursor: default;
+}
+
 button {
-  padding: 13px 28px;
+  width: 100%;
+  padding: 15px;
   border: 0;
-  border-radius: 9px;
+  border-radius: 10px;
   background: #2563eb;
   color: white;
-  font-size: 16px;
+  font-size: 17px;
   cursor: pointer;
+  touch-action: manipulation;
 }
-button:hover { background: #1d4ed8; }
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
   margin-top: 25px;
 }
+
 .stat {
   padding: 18px;
   background: #172338;
+  border: 1px solid #293b55;
   border-radius: 12px;
+  text-align: center;
 }
+
 .stat strong {
   display: block;
   margin-top: 8px;
-  font-size: 25px;
   color: #60a5fa;
+  font-size: 25px;
 }
-#history { line-height: 1.9; }
-a { color: #60a5fa; }
+
+#history {
+  padding: 15px;
+  background: #172338;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.links {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.links a {
+  color: #60a5fa;
+  margin: 0 10px;
+}
+
+footer {
+  margin-top: 35px;
+  padding: 25px;
+  text-align: center;
+  color: #94a3b8;
+  border-top: 1px solid #26364e;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 16px;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    gap: 14px;
+  }
+
+  main {
+    padding: 30px 16px;
+  }
+
+  #area {
+    min-height: 230px;
+    font-size: 23px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="container">
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">My Creative Lab</a>
+
+    <nav>
+      <a href="index.html">ホーム</a>
+      <a href="games.html">ゲーム</a>
+      <a href="tools.html">便利ツール</a>
+    </nav>
+  </div>
+</header>
+
+<main>
   <h1>反射神経テスト</h1>
-  <p>画面が緑色になった瞬間にクリック！</p>
+
+  <p class="description">
+    画面が緑色になった瞬間に、赤いエリアをクリック！
+    全5回の平均反応速度を測定しよう。
+  </p>
 
   <div id="area" class="finished">
     スタートを押してください
@@ -85,14 +237,17 @@ a { color: #60a5fa; }
       測定回数
       <strong id="count">0 / 5</strong>
     </div>
+
     <div class="stat">
       今回の記録
       <strong id="current">---</strong>
     </div>
+
     <div class="stat">
       平均記録
       <strong id="average">---</strong>
     </div>
+
     <div class="stat">
       ベスト記録
       <strong id="best">---</strong>
@@ -102,9 +257,15 @@ a { color: #60a5fa; }
   <h3>今回の記録一覧</h3>
   <p id="history">まだ記録はありません</p>
 
-  <p><a href="games.html">ゲーム一覧に戻る</a></p>
-  <p><a href="index.html">トップページに戻る</a></p>
-</div>
+  <div class="links">
+    <a href="games.html">ゲーム一覧に戻る</a>
+    <a href="index.html">トップページに戻る</a>
+  </div>
+</main>
+
+<footer>
+  My Creative Lab
+</footer>
 
 <script>
 const area = document.getElementById("area");
@@ -114,6 +275,7 @@ let state = "idle";
 let results = [];
 let timer = null;
 let startedAt = 0;
+
 let best = Number(localStorage.getItem("reactionBest")) || null;
 
 document.getElementById("best").textContent =
@@ -134,7 +296,9 @@ function update() {
 
   document.getElementById("history").textContent =
     results.length
-      ? results.map((v, i) => (i + 1) + "回目：" + v + " ms").join("　")
+      ? results.map((value, index) =>
+          (index + 1) + "回目：" + value + " ms"
+        ).join("　")
       : "まだ記録はありません";
 }
 
@@ -159,7 +323,6 @@ function finish() {
   area.textContent = "5回測定完了！";
 
   const avg = average();
-  document.getElementById("current").textContent = avg + " ms";
 
   if (best === null || avg < best) {
     best = avg;
@@ -168,32 +331,45 @@ function finish() {
   }
 
   start.textContent = "もう一度挑戦";
+  start.disabled = false;
 }
 
 start.addEventListener("click", () => {
   clearTimeout(timer);
+
   results = [];
+
   document.getElementById("current").textContent = "---";
+
   update();
+
   start.textContent = "測定中...";
+  start.disabled = true;
+
   nextRound();
 });
 
 area.addEventListener("click", () => {
   if (state === "waiting") {
     clearTimeout(timer);
+
     state = "idle";
     area.className = "finished";
-    area.textContent = "フライング！スタートからやり直してください";
+    area.textContent = "フライング！もう一度スタートしてください";
+
     start.textContent = "再スタート";
+    start.disabled = false;
     return;
   }
 
   if (state === "ready") {
-    const time = Math.round(performance.now() - startedAt);
-    results.push(time);
+    const reactionTime = Math.round(performance.now() - startedAt);
 
-    document.getElementById("current").textContent = time + " ms";
+    results.push(reactionTime);
+
+    document.getElementById("current").textContent =
+      reactionTime + " ms";
+
     update();
 
     if (results.length >= 5) {
@@ -204,5 +380,6 @@ area.addEventListener("click", () => {
   }
 });
 </script>
+
 </body>
 </html>
