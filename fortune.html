@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日の運勢 | My Creative Lab</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: sans-serif;
+  background: #0b1220;
+  color: #eaf0ff;
+  text-align: center;
+}
+header {
+  padding: 22px 15px;
+  background: #111d33;
+  border-bottom: 1px solid #263957;
+}
+header h1 { margin: 0; font-size: 23px; }
+nav { margin-top: 14px; }
+nav a {
+  color: #9fc5ff;
+  text-decoration: none;
+  margin: 0 9px;
+  font-size: 14px;
+}
+main {
+  max-width: 520px;
+  margin: 35px auto;
+  padding: 20px;
+}
+.card {
+  background: #14223b;
+  border: 1px solid #2c4265;
+  border-radius: 18px;
+  padding: 28px 20px;
+}
+h2 { margin-top: 0; }
+.number {
+  margin: 20px auto;
+  padding: 20px;
+  background: #0b172b;
+  border-radius: 14px;
+}
+.number-label { color: #9bb5d8; font-size: 13px; }
+#luckyNumber {
+  font-size: 55px;
+  font-weight: bold;
+  color: #79b7ff;
+  margin-top: 8px;
+}
+#fortune {
+  font-size: 38px;
+  font-weight: bold;
+  color: #ffd76a;
+  margin: 20px 0;
+}
+#message {
+  color: #b9c9e2;
+  line-height: 1.8;
+  min-height: 55px;
+}
+button {
+  margin-top: 20px;
+  padding: 15px 35px;
+  border: 0;
+  border-radius: 12px;
+  background: #3979df;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:active { transform: scale(0.97); }
+footer {
+  color: #7186a8;
+  font-size: 12px;
+  margin: 30px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Creative Lab</h1>
+  <nav>
+    <a href="index.html">ホーム</a>
+    <a href="games.html">ゲーム</a>
+    <a href="tools.html">ツール</a>
+  </nav>
+</header>
+
+<main>
+  <div class="card">
+    <h2>🔮 今日の運勢</h2>
+    <p>ボタンを押して今日の運勢を占おう！</p>
+
+    <div class="number">
+      <div class="number-label">ラッキーナンバー</div>
+      <div id="luckyNumber">？</div>
+    </div>
+
+    <div id="fortune">？？？</div>
+    <p id="message">あなたの運勢は……？</p>
+
+    <button onclick="drawFortune()">占う！</button>
+  </div>
+</main>
+
+<footer>My Creative Lab</footer>
+
+<script>
+function drawFortune() {
+  const fortunes = [
+    { name: "大吉", weight: 100 },
+    { name: "中吉", weight: 200 },
+    { name: "小吉", weight: 250 },
+    { name: "吉", weight: 250 },
+    { name: "末吉", weight: 199 },
+    { name: "極大吉", weight: 1 }
+  ];
+
+  let random = Math.random() * 1000;
+  let selected = fortunes[0];
+
+  for (const item of fortunes) {
+    random -= item.weight;
+    if (random < 0) {
+      selected = item;
+      break;
+    }
+  }
+
+  const number = Math.floor(Math.random() * 100) + 1;
+
+  document.getElementById("fortune").textContent = selected.name;
+  document.getElementById("luckyNumber").textContent = number;
+  
+  const messages = {
+    "大吉": "今日は絶好調！思い切って行動してみよう。",
+    "中吉": "安定した良い一日。落ち着いて進めよう。",
+    "小吉": "小さな幸運が見つかるかも。",
+    "吉": "いつも通りが幸運につながりそう。",
+    "末吉": "焦らず進めば、良い方向に向かいそう。",
+    "極大吉": "奇跡級の幸運！今日は特別な一日になりそう！"
+  };
+
+  document.getElementById("message").textContent =
+    messages[selected.name];
+}
+</script>
+
+</body>
+</html>
