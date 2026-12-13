@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>反射神経テスト | My Creative Lab</title>
+<style>
+
+html {
+  touch-action: manipulation;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 30px 16px;
+  background: #0b1220;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+.container {
+  max-width: 650px;
+  margin: 30px auto;
+}
+h1 { color: #60a5fa; }
+#area {
+  margin: 25px 0;
+  padding: 65px 15px;
+  border-radius: 16px;
+  background: #dc2626;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  user-select: none;
+}
+#area.waiting { background: #dc2626; }
+#area.ready { background: #16a34a; }
+#area.finished { background: #334155; }
+button {
+  padding: 13px 28px;
+  border: 0;
+  border-radius: 9px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 25px;
+}
+.stat {
+  padding: 18px;
+  background: #172338;
+  border-radius: 12px;
+}
+.stat strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 25px;
+  color: #60a5fa;
+}
+#history { line-height: 1.9; }
+a { color: #60a5fa; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>反射神経テスト</h1>
+  <p>画面が緑色になった瞬間にクリック！</p>
+
+  <div id="area" class="finished">
+    スタートを押してください
+  </div>
+
+  <button id="start">スタート</button>
+
+  <div class="stats">
+    <div class="stat">
+      測定回数
+      <strong id="count">0 / 5</strong>
+    </div>
+    <div class="stat">
+      今回の記録
+      <strong id="current">---</strong>
+    </div>
+    <div class="stat">
+      平均記録
+      <strong id="average">---</strong>
+    </div>
+    <div class="stat">
+      ベスト記録
+      <strong id="best">---</strong>
+    </div>
+  </div>
+
+  <h3>今回の記録一覧</h3>
+  <p id="history">まだ記録はありません</p>
+
+  <p><a href="games.html">ゲーム一覧に戻る</a></p>
+  <p><a href="index.html">トップページに戻る</a></p>
+</div>
+
+<script>
+const area = document.getElementById("area");
+const start = document.getElementById("start");
+
+let state = "idle";
+let results = [];
+let timer = null;
+let startedAt = 0;
+let best = Number(localStorage.getItem("reactionBest")) || null;
+
+document.getElementById("best").textContent =
+  best === null ? "---" : best + " ms";
+
+function average() {
+  return Math.round(
+    results.reduce((sum, value) => sum + value, 0) / results.length
+  );
+}
+
+function update() {
+  document.getElementById("count").textContent =
+    results.length + " / 5";
+
+  document.getElementById("average").textContent =
+    results.length ? average() + " ms" : "---";
+
+  document.getElementById("history").textContent =
+    results.length
+      ? results.map((v, i) => (i + 1) + "回目：" + v + " ms").join("　")
+      : "まだ記録はありません";
+}
+
+function nextRound() {
+  state = "waiting";
+  area.className = "waiting";
+  area.textContent = "赤色の間はクリックしない！";
+
+  const delay = 1500 + Math.random() * 3000;
+
+  timer = setTimeout(() => {
+    state = "ready";
+    area.className = "ready";
+    area.textContent = "今すぐクリック！";
+    startedAt = performance.now();
+  }, delay);
+}
+
+function finish() {
+  state = "finished";
+  area.className = "finished";
+  area.textContent = "5回測定完了！";
+
+  const avg = average();
+  document.getElementById("current").textContent = avg + " ms";
+
+  if (best === null || avg < best) {
+    best = avg;
+    localStorage.setItem("reactionBest", best);
+    document.getElementById("best").textContent = best + " ms";
+  }
+
+  start.textContent = "もう一度挑戦";
+}
+
+start.addEventListener("click", () => {
+  clearTimeout(timer);
+  results = [];
+  document.getElementById("current").textContent = "---";
+  update();
+  start.textContent = "測定中...";
+  nextRound();
+});
+
+area.addEventListener("click", () => {
+  if (state === "waiting") {
+    clearTimeout(timer);
+    state = "idle";
+    area.className = "finished";
+    area.textContent = "フライング！スタートからやり直してください";
+    start.textContent = "再スタート";
+    return;
+  }
+
+  if (state === "ready") {
+    const time = Math.round(performance.now() - startedAt);
+    results.push(time);
+
+    document.getElementById("current").textContent = time + " ms";
+    update();
+
+    if (results.length >= 5) {
+      finish();
+    } else {
+      nextRound();
+    }
+  }
+});
+</script>
+</body>
+</html>
